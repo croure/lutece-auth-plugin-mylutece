@@ -244,6 +244,12 @@ public class AttributeComboBox extends AbstractAttribute
                         int nIdField = Integer.parseInt( strValue );
                         Plugin plugin = PluginService.getPlugin( MyLutecePlugin.PLUGIN_NAME );
                         attributeField = AttributeFieldHome.findByPrimaryKey( nIdField, plugin );
+
+                        if ( attributeField == null )
+                        {
+                            // the field (or its attribute) was removed meanwhile: no value
+                            continue;
+                        }
                     }
                     else
                     {

@@ -268,7 +268,13 @@ public class AttributeText extends AbstractAttribute
         List<AttributeField> listAttributeFields = AttributeFieldHome.selectAttributeFieldsByIdAttribute( _nIdAttribute, plugin );
         String strValue;
 
-        if ( ( values == null ) || ( values [0] == null ) )
+        if ( listAttributeFields.isEmpty( ) )
+        {
+            // the attribute was removed meanwhile (its fields are removed first): no value
+            return listUserFields;
+        }
+
+        if ( ( values == null ) || ( values.length == 0 ) || ( values [0] == null ) )
         {
             strValue = EMPTY_STRING;
         }
